@@ -44,3 +44,28 @@ SELECT U.username, O.product
 FROM S8_USERS AS U
 RIGHT JOIN S8_ORDERS AS O
 ON U.user_id = O.user_id;
+# TASK 5
+CREATE TABLE S8_CUSTOMER_SEGMENTS (
+    segment_id INT PRIMARY KEY,
+    segment_name VARCHAR(50)
+);
+INSERT INTO S8_CUSTOMER_SEGMENTS VALUES
+(1,'Gold'),
+(2,'Silver'),
+(3,'Bronze');
+ALTER TABLE S8_USERS
+ADD segment_id INT;
+UPDATE S8_USERS SET segment_id = 1 WHERE user_id = 101;
+UPDATE S8_USERS SET segment_id = 2 WHERE user_id = 102;
+UPDATE S8_USERS SET segment_id = 3 WHERE user_id = 103;
+UPDATE S8_USERS SET segment_id = 2 WHERE user_id = 104;
+SELECT
+    U.username,
+    C.segment_name,
+    SUM(O.amount) AS total_order_amount
+FROM S8_USERS U
+LEFT JOIN S8_CUSTOMER_SEGMENTS C
+ON U.segment_id = C.segment_id
+LEFT JOIN S8_ORDERS O
+ON U.user_id = O.user_id
+GROUP BY U.username, C.segment_name;
